@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       jedison:
-        specifier: ^1.13.0
-        version: 1.13.0
+        specifier: ^1.32.0
+        version: 1.32.0
 
 packages:
 
-  jedison@1.13.0:
-    resolution: {integrity: sha512-0gNXh+F/+bdMU6mgeUupxjc2Y2lHK1qsUIMR9Gs1rhQYtsxBlHjCWGMG1UyMmU7pDHFcQ//fEOZaif2F0KmE8A==}
+  jedison@1.32.0:
+    resolution: {integrity: sha512-uh+vnH+Ov+/Vm7Mtt0yHEccc9qdXdSnscarBBQdnJzQcFMpOoQPG+XzTnLouRMWXe0xuaCH6qYNyWTWkA5BW0Q==}
 
 snapshots:
 
-  jedison@1.13.0: {}
+  jedison@1.32.0: {}
