@@ -70,7 +70,7 @@ function publish() {
 
 function validateFormValue(value: Record<string, any>): {ok: boolean; error?: string} {
   for (const [key, val] of Object.entries(value)) {
-    if (val === null || val === undefined || val === '') {
+    if ((val === null || val === undefined || val === '') && (props.meta.schema.required?.includes(key) || !props.meta.schema.properties?.[key])) {
       return { ok: false, error: `Value for key "${key}" is empty` };
     }
     if (key === null || key === undefined || key === '') {
