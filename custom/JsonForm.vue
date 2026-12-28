@@ -111,8 +111,10 @@ onBeforeUnmount(() => {
 <!-- Non-scoped: jedison builds its DOM outside Vue, so every rule is prefixed with
      .af-json-form to keep the styles contained to this component. -->
 <style>
+@reference "@/index.css";
+
 .af-json-form {
-  @apply text-sm text-lightFormFieldTextColor dark:text-darkFormFieldTextColor;
+  @apply text-sm text-text;
   width: 100%;
 }
 
@@ -158,7 +160,7 @@ onBeforeUnmount(() => {
    A nested object or array is a card with a plain semibold title inside it, the
    legend is floated so that it sits inside the card and not on its border. */
 .af-json-form .jedi-editor-fieldset {
-  @apply border border-lightFormBorder dark:border-darkFormBorder rounded-lg;
+  @apply border border-border rounded-lg;
   min-width: 0;
   margin: 0;
   padding: 0 1rem 1rem;
@@ -177,7 +179,7 @@ onBeforeUnmount(() => {
   clear: both;
 }
 .af-json-form .jedi-editor-fieldset > .jedi-editor-legend .jedi-legend {
-  @apply text-sm font-semibold text-lightFormFieldTextColor dark:text-darkFormFieldTextColor;
+  @apply text-sm font-semibold text-text;
 }
 /* the root is named by the label of the field and a pane by its tab, so they
    get no frame and their title is left to screen readers */
@@ -211,7 +213,7 @@ onBeforeUnmount(() => {
 
 /* ---------- vertical nav: tabs in a gray column next to the pane, one frame around both ---------- */
 .af-json-form .jedi-row:has(> .jedi-col > .af-nav-v) {
-  @apply border border-lightFormBorder dark:border-darkFormBorder rounded-lg;
+  @apply border border-border rounded-lg;
   overflow: hidden;
   row-gap: 0;
   margin: 0;
@@ -219,7 +221,7 @@ onBeforeUnmount(() => {
 /* the column wraps above the pane when the frame is narrow, its border then
    divides them from below; the -1px margin hides the border at the frame edge */
 .af-json-form .jedi-col:has(> .af-nav-v) {
-  @apply bg-lightFormHeading dark:bg-darkFormHeading border-r border-b border-lightFormBorder dark:border-darkFormBorder;
+  @apply bg-surface-subtle border-r border-b border-border;
   flex: 1 1 10.5rem;
   width: auto;
   margin: 0 -1px -1px 0;
@@ -244,15 +246,13 @@ onBeforeUnmount(() => {
 }
 .af-json-form .jedi-nav-link {
   @apply flex items-center gap-2 w-full min-h-8 px-2.5 py-1 rounded-default text-[13px] transition-colors
-         text-lightVerticalTabsText dark:text-darkVerticalTabsText
-         hover:bg-lightVerticalTabsBackgroundHover hover:text-lightVerticalTabsTextHover
-         dark:hover:bg-darkVerticalTabsBackgroundHover dark:hover:text-darkVerticalTabsTextHover
-         focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightFocusRing dark:focus-visible:ring-darkFocusRing;
+         text-text-muted
+         hover:bg-surface-hover hover:text-text
+         focus:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
   text-decoration: none;
 }
 .af-json-form .jedi-nav-link.af-active {
-  @apply font-medium bg-lightVerticalTabsBackgroundActive text-lightVerticalTabsTextActive
-         dark:bg-darkVerticalTabsBackgroundActive dark:text-darkVerticalTabsTextActive;
+  @apply font-medium bg-surface-fill text-text-strong;
 }
 .af-json-form .af-nav-h .jedi-nav-link {
   width: auto;
@@ -279,28 +279,26 @@ onBeforeUnmount(() => {
 
 /* ---------- labels, help and messages, like the fields of core forms ---------- */
 .af-json-form .jedi-label {
-  @apply flex items-center gap-1 mb-1.5 text-[13px] leading-[18px] font-medium text-lightFormFieldTextColor dark:text-darkFormFieldTextColor;
+  @apply flex items-center gap-1 mb-1.5 text-[13px] leading-[18px] font-medium text-text;
 }
 .af-json-form .jedi-description:not(:empty) {
-  @apply mt-1 text-xs text-lightInputIconColor dark:text-darkInputIconColor;
+  @apply mt-1 text-xs text-text-muted;
 }
 .af-json-form .jedi-error-message,
 .af-json-form .jedi-warning-message,
 .af-json-form .jedi-nav-warning {
-  @apply mt-1 text-xs text-lightInputErrorColor dark:text-darkInputErrorColor;
+  @apply mt-1 text-xs text-error;
 }
 
 /* ---------- inputs, selects and textareas, like AFCL Input ---------- */
 .af-json-form input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='hidden']),
 .af-json-form select,
 .af-json-form textarea {
-  @apply block w-full px-2.5 py-1.5 text-sm leading-5 rounded-default border shadow-customLight transition-colors
-         bg-lightInputBackground text-lightInputText border-lightInputBorder placeholder-lightInputPlaceholderText
-         hover:border-lightInputBorderHover
-         focus:outline-none focus:ring-[3px] focus:ring-lightInputFocusRing focus:border-lightInputFocusBorder
-         disabled:cursor-not-allowed disabled:opacity-50
-         dark:bg-darkInputBackground dark:text-darkInputText dark:border-darkInputBorder dark:placeholder-darkInputPlaceholderText
-         dark:hover:border-darkInputBorderHover dark:focus:ring-darkInputFocusRing dark:focus:border-darkInputFocusBorder;
+  @apply block w-full px-2.5 py-1.5 text-sm leading-5 rounded-default border shadow-control transition-colors
+         bg-surface text-text border-border-control placeholder-text-faint
+         hover:border-border-control-hover
+         focus:outline-hidden focus:ring-[3px] focus:ring-ring focus:border-primary
+         disabled:cursor-not-allowed disabled:opacity-50;
 }
 .af-json-form textarea { min-height: 4.5rem; }
 
@@ -313,13 +311,13 @@ onBeforeUnmount(() => {
   @apply appearance-none pr-9 cursor-pointer;
 }
 .af-json-form .af-json-form-select-icon {
-  @apply absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-lightInputIconColor dark:text-darkInputIconColor;
+  @apply absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted;
 }
 
 .af-json-form input[type='color'] {
-  @apply block h-[2.125rem] w-16 p-1 rounded-default border shadow-customLight cursor-pointer
-         bg-lightInputBackground border-lightInputBorder dark:bg-darkInputBackground dark:border-darkInputBorder
-         focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightInputFocusRing dark:focus-visible:ring-darkInputFocusRing;
+  @apply block h-8.5 w-16 p-1 rounded-default border shadow-control cursor-pointer
+         bg-surface border-border-control
+         focus:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
 }
 .af-json-form input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
 .af-json-form input[type='color']::-webkit-color-swatch { border: 0; border-radius: 4px; }
@@ -330,10 +328,10 @@ onBeforeUnmount(() => {
   justify-content: space-between;
 }
 .af-json-form .af-json-form-range-label output {
-  @apply font-mono font-normal tabular-nums text-lightInputIconColor dark:text-darkInputIconColor;
+  @apply font-mono font-normal tabular-nums text-text-muted;
 }
 .af-json-form input[type='range'] {
-  @apply block w-full h-4 cursor-pointer accent-lightPrimary dark:accent-darkPrimary;
+  @apply block w-full h-4 cursor-pointer accent-primary;
 }
 
 /* ---------- radios, checkboxes and switches ---------- */
@@ -357,14 +355,14 @@ onBeforeUnmount(() => {
   margin: 0 1rem 0 0;
 }
 .af-json-form .af-json-form-check-row > label {
-  @apply m-0 text-sm leading-5 font-normal cursor-pointer text-lightTextLabel dark:text-darkTextLabel;
+  @apply m-0 text-sm leading-5 font-normal cursor-pointer text-text;
 }
 
 .af-json-form input[type='radio'] {
   @apply appearance-none flex-none w-4 h-4 mt-0.5 rounded-full border cursor-pointer transition-colors
-         bg-lightCheckboxBgUnchecked border-lightCheckboxBorderColor dark:bg-darkCheckboxBgUnchecked dark:border-darkCheckboxBorderColor
-         checked:border-[5px] checked:border-lightCheckboxBgChecked dark:checked:border-darkCheckboxBgChecked
-         focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightFocusRing dark:focus-visible:ring-darkFocusRing;
+         bg-surface border-border-control
+         checked:border-[5px] checked:border-primary
+         focus:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
 }
 
 /* the box and the check icon of AFCL Checkbox */
@@ -372,13 +370,13 @@ onBeforeUnmount(() => {
   @apply relative flex flex-none items-center justify-center mt-0.5;
 }
 .af-json-form .af-json-form-checkbox input {
-  @apply appearance-none w-4 h-4 m-0 rounded border shadow-customLight cursor-pointer transition-colors
-         bg-lightCheckboxBgUnchecked border-lightCheckboxBorderColor dark:bg-darkCheckboxBgUnchecked dark:border-darkCheckboxBorderColor
-         checked:bg-lightCheckboxBgChecked checked:border-lightCheckboxBgChecked dark:checked:bg-darkCheckboxBgChecked dark:checked:border-darkCheckboxBgChecked
-         focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightFocusRing dark:focus-visible:ring-darkFocusRing;
+  @apply appearance-none w-4 h-4 m-0 rounded border shadow-control cursor-pointer transition-colors
+         bg-surface border-border-control
+         checked:bg-primary checked:border-primary
+         focus:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
 }
 .af-json-form .af-json-form-checkbox-icon {
-  @apply absolute hidden pointer-events-none text-lightCheckboxIconColor dark:text-darkCheckboxIconColor;
+  @apply absolute hidden pointer-events-none text-white;
 }
 .af-json-form .af-json-form-checkbox-icon g { stroke-width: 3; }
 .af-json-form .af-json-form-checkbox input:checked + .af-json-form-checkbox-icon { display: block; }
@@ -386,17 +384,17 @@ onBeforeUnmount(() => {
 /* a single boolean is a switch, like AFCL Toggle */
 .af-json-form .af-json-form-toggle {
   @apply relative appearance-none flex-none w-9 h-5 m-0 rounded-full border cursor-pointer transition-colors
-         bg-lightToggleBgUnactive border-lightToggleBorderUnactive dark:bg-darkToggleBgUnactive dark:border-darkToggleBorderUnactive
-         checked:bg-lightToggleBgActive checked:border-lightToggleBgActive dark:checked:bg-darkToggleBgActive dark:checked:border-darkToggleBgActive
-         focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightToggleRing dark:focus-visible:ring-darkToggleRing;
+         bg-border-control border-border-control
+         checked:bg-primary checked:border-primary
+         focus:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
 }
 .af-json-form .af-json-form-toggle::after {
-  @apply absolute top-px start-px w-4 h-4 rounded-full shadow-sm transition-transform
-         bg-lightToggleCircleUnactive dark:bg-darkToggleCircleUnactive;
+  @apply absolute top-px inset-s-px w-4 h-4 rounded-full shadow-xs transition-transform
+         bg-white;
   content: '';
 }
 .af-json-form .af-json-form-toggle:checked::after {
-  @apply translate-x-4 rtl:-translate-x-4 bg-lightToggleCircleActive dark:bg-darkToggleCircleActive;
+  @apply translate-x-4 rtl:-translate-x-4 bg-white;
 }
 /* label and help of a switch are next to it, not above */
 .af-json-form .af-json-form-check-row:has(> .af-json-form-toggle) {
@@ -422,13 +420,13 @@ onBeforeUnmount(() => {
   border-collapse: collapse;
 }
 .af-json-form th {
-  @apply pb-1.5 text-xs font-medium text-left align-bottom text-lightInputIconColor dark:text-darkInputIconColor;
+  @apply pb-1.5 text-xs font-medium text-left align-bottom text-text-muted;
 }
 .af-json-form th .jedi-label {
-  @apply m-0 text-xs font-medium text-lightInputIconColor dark:text-darkInputIconColor;
+  @apply m-0 text-xs font-medium text-text-muted;
 }
 .af-json-form td {
-  @apply px-3 py-1.5 border-t border-lightShowTableBodyBorder dark:border-darkShowTableBodyBorder;
+  @apply px-3 py-1.5 border-t border-border-subtle;
   vertical-align: middle;
 }
 /* the first cell holds the actions of the row, the others an input each */
@@ -442,20 +440,17 @@ onBeforeUnmount(() => {
 }
 .af-json-form .jedi-switcher-option-btn {
   @apply px-3 py-1.5 text-sm font-medium border rounded-default
-         bg-lightButtonGroupBackground text-lightButtonGroupText border-lightButtonGroupBorder
-         hover:bg-lightButtonGroupBackgroundHover hover:text-lightButtonGroupTextHover
-         dark:bg-darkButtonGroupBackground dark:text-darkButtonGroupText dark:border-darkButtonGroupBorder
-         dark:hover:bg-darkButtonGroupBackgroundHover dark:hover:text-darkButtonGroupTextHover;
+         bg-surface text-text-secondary border-border-control
+         hover:bg-surface-hover hover:text-text-strong;
 }
 .af-json-form .jedi-switcher-option-active {
-  @apply bg-lightButtonGroupActiveBackground text-lightButtonGroupActiveText
-         dark:bg-darkButtonGroupActiveBackground dark:text-darkButtonGroupActiveText;
+  @apply bg-surface-fill text-text-strong;
 }
 
 /* ---------- dialogs (add property, JSON data, info), like AFCL Dialog ---------- */
 .af-json-form .jedi-modal-dialog {
-  @apply min-w-72 max-w-[calc(100vw-2rem)] p-5 rounded-xl border-0 shadow-popover dark:shadow-darkPopover
-         bg-lightDialogBackgorund text-lightFormFieldTextColor dark:bg-darkDialogBackgorund dark:text-darkFormFieldTextColor;
+  @apply min-w-72 max-w-[calc(100vw-2rem)] p-5 rounded-xl border-0 shadow-popover
+         bg-surface text-text;
 }
 .af-json-form .jedi-modal-dialog[open] {
   display: flex;
@@ -463,10 +458,7 @@ onBeforeUnmount(() => {
   gap: 0.75rem;
 }
 .af-json-form .jedi-modal-dialog::backdrop {
-  @apply bg-lightScrim;
-}
-.dark .af-json-form .jedi-modal-dialog::backdrop {
-  @apply bg-darkScrim;
+  @apply bg-scrim;
 }
 
 /* ---------- key / value object rows (EditorObjectKeyValue) ----------
