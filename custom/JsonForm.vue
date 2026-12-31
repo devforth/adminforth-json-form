@@ -1,6 +1,6 @@
 <template>
   <div class="af-json-form w-full">
-    <div ref="hostRef" class="af-jedison-host"></div>
+    <div ref="hostRef" class="af-jedison-host" @input.capture="onInput" @compositionend="onCompositionEnd"></div>
   </div>
 </template>
 
@@ -13,7 +13,7 @@ import { makeKeyValueObjectEditor, markKeyValueTextareas } from './keyValueObjec
 const props = defineProps<{
   column: any;
   record: any;
-  meta: { schema: any; columnName: string; pluginInstanceId: string };
+  meta: { schema: any; columnName: string; pluginInstanceId: string; isEdit?: boolean };
   value: any;
   readonly?: boolean;
 }>();
@@ -45,6 +45,15 @@ function isEmpty(val: any): boolean {
     (Array.isArray(val) && val.length === 0) ||
     (typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length === 0)
   );
+}
+
+// jedison re-inserts its inputs on every input event, which breaks a text that is still being composed (IME, dead keys)
+function onInput(event: Event) {
+  if ((event as InputEvent).isComposing) event.stopPropagation();
+}
+
+function onCompositionEnd(event: CompositionEvent) {
+  event.target!.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 function publish() {
@@ -92,9 +101,19 @@ onMounted(() => {
     showErrors: 'input',
   });
 
-  jedison.on('change', () => publish());
+  jedison.on('change', (initiator: string) => {
+    // jedison gives the focus back in a timer, keys typed before it are lost
+    if (initiator === 'user') jedison.refreshFocus();
+    publish();
+  });
 
-  publish();
+  if (props.meta.isEdit && !props.column.required?.edit && (props.value === null || props.value === undefined)) {
+    // the form already shows 0, false or the first enum option, but an empty column stays empty until the user edits it
+    emit('update:inValidity', false);
+    emit('update:emptiness', true);
+  } else {
+    publish();
+  }
 });
 
 

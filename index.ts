@@ -61,7 +61,7 @@ export default class JsonFormPlugin extends AdminForthPlugin {
     };
 
     column.components.create = formComponent;
-    column.components.edit = formComponent;
+    column.components.edit = { ...formComponent, meta: { ...meta, isEdit: true } };
 
     if (!resourceConfig.hooks) {
       resourceConfig.hooks = {};
