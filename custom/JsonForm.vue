@@ -29,10 +29,13 @@ function parse(v: any): any {
   if (v == null) return undefined;
   if (typeof v === 'string') {
     if (!v.trim()) return undefined;
+    // the form of core passes a stored text as it is and every other value as JSON
+    const isText = props.meta.schema.type === 'string';
     try {
-      return JSON.parse(v);
+      const parsed = JSON.parse(v);
+      return isText && typeof parsed !== 'string' ? v : parsed;
     } catch {
-      return undefined;
+      return isText ? v : undefined;
     }
   }
   return v;
@@ -229,10 +232,10 @@ onBeforeUnmount(() => {
 }
 
 /* ---------- vertical nav: tabs in a gray column next to the pane, one frame around both ---------- */
-.af-json-form .jedi-row:has(> .jedi-col > .af-nav-v) {
+.af-json-form .jedi-nav-row:has(> .jedi-col > .af-nav-v) {
   @apply border border-lightFormBorder dark:border-darkFormBorder rounded-lg;
   overflow: hidden;
-  row-gap: 0;
+  gap: 0;
   margin: 0;
 }
 /* the column wraps above the pane when the frame is narrow, its border then
@@ -241,6 +244,7 @@ onBeforeUnmount(() => {
   @apply bg-lightFormHeading dark:bg-darkFormHeading border-r border-b border-lightFormBorder dark:border-darkFormBorder;
   flex: 1 1 10.5rem;
   width: auto;
+  max-width: none;
   margin: 0 -1px -1px 0;
   padding: 0.5rem;
 }
@@ -269,13 +273,12 @@ onBeforeUnmount(() => {
          focus:outline-none focus-visible:ring-[3px] focus-visible:ring-lightFocusRing dark:focus-visible:ring-darkFocusRing;
   text-decoration: none;
 }
-.af-json-form .jedi-nav-link.af-active {
+.af-json-form .jedi-nav-link.active {
   @apply font-medium bg-lightVerticalTabsBackgroundActive text-lightVerticalTabsTextActive
          dark:bg-darkVerticalTabsBackgroundActive dark:text-darkVerticalTabsTextActive;
 }
 .af-json-form .af-nav-h .jedi-nav-link {
   width: auto;
-  padding-left: 0.25rem;
 }
 /* actions of an array item sit in its tab */
 .af-json-form .jedi-nav-link > span:first-child:empty {
@@ -286,15 +289,12 @@ onBeforeUnmount(() => {
 .af-json-form .tab-content { width: 100%; display: grid; }
 /* All panes overlap in the same grid cell so the container always sizes to the
    tallest one and switching tabs never reflows the form height. Inactive panes
-   are hidden with opacity (not display:none) so they still occupy the cell.
-   opacity — not visibility — because opacity groups the whole subtree: a nested
-   active pane inside a hidden parent cannot override opacity:0.
-   pointer-events is disabled on inactive panes and left UNSET on active ones so
-   they inherit it: a nested active pane inside an inactive parent inherits
-   pointer-events:none instead of forcing itself back to auto. */
-.af-json-form .jedi-tab-pane { grid-area: 1 / 1; opacity: 0; min-width: 0; }
-.af-json-form .jedi-tab-pane:not(.af-active) { pointer-events: none; }
-.af-json-form .jedi-tab-pane.af-active { opacity: 1; }
+   are hidden with visibility (not display:none) so they still occupy the cell, and
+   the keyboard and screen readers skip them. visibility is left UNSET on active
+   panes so they inherit it: a nested active pane inside an inactive parent stays
+   hidden instead of forcing itself back to visible. */
+.af-json-form .jedi-tab-pane { grid-area: 1 / 1; min-width: 0; }
+.af-json-form .jedi-tab-pane:not(.af-active) { visibility: hidden; }
 
 /* ---------- labels, help and messages, like the fields of core forms ---------- */
 .af-json-form .jedi-label {

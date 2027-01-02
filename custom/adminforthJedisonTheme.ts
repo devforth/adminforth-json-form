@@ -9,7 +9,8 @@
  *     so they get the same chevron and check icons,
  *   - tags the nav list with `af-nav` + `af-nav-v` / `af-nav-h` so vertical and
  *     horizontal navs can be styled differently,
- *   - marks the active tab link and active pane with `af-active`, and
+ *   - marks the active tab link with `active`, the class jedison itself switches, and
+ *     the active pane with `af-active`, and
  *   - switches panes on click via plain DOM toggling (no `:target`, no full
  *     re-render), scoped to the clicked nav so nested navs stay independent.
  *
@@ -233,7 +234,7 @@ export function makeAdminforthTheme(Jedison: any) {
     getTab(config: any) {
       const tab = super.getTab(config);
       if (config && config.active) {
-        tab.link.classList.add('af-active');
+        tab.link.classList.add('active');
       }
       tab.link.addEventListener('click', (event: Event) => {
         // let array action buttons (delete / move / add) perform their own action
@@ -249,8 +250,8 @@ export function makeAdminforthTheme(Jedison: any) {
         const content = row.querySelector(':scope > .jedi-col > .tab-content');
         navList
           .querySelectorAll(':scope > li .jedi-nav-link')
-          .forEach((link: Element) => link.classList.remove('af-active'));
-        tab.link.classList.add('af-active');
+          .forEach((link: Element) => link.classList.remove('active'));
+        tab.link.classList.add('active');
         if (content) {
           content
             .querySelectorAll(':scope > .jedi-tab-pane')

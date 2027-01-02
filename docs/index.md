@@ -13,7 +13,7 @@ The JSON Form plugin renders a rich, schema-driven form for a **JSON** column in
 ## Installation
 
 ```bash
-pnpm add @adminforth/json-form --save
+pnpm add @adminforth/json-form
 ```
 
 ## Setting up
